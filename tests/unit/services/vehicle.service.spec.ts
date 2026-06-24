@@ -1,5 +1,5 @@
-import { VehicleService } from '../../../src/services/vehicle.service';
 import { NotFoundError } from '../../../src/errors/NotFoundError';
+import { VehicleService } from '../../../src/services/vehicle.service';
 
 type MockVehicleRepository = {
   create: jest.Mock;
@@ -95,7 +95,7 @@ describe('VehicleService', () => {
     it('deletes a vehicle with no active assignments', async () => {
       const vehicle = { id: '1' };
       mockRepo.findById.mockResolvedValue(vehicle);
-      mockRepo.delete.mockResolvedValue();
+      mockRepo.delete.mockResolvedValue(undefined);
 
       await service.delete('1');
 

@@ -1,10 +1,11 @@
 {
   "name": "locadora-api",
   "version": "1.0.0",
-  "type": "module",
+  "type": "commonjs",
   "description": "Vehicle rental API with TypeScript and TypeORM",
-  "main": "src/index.ts",
+  "main": "src/server.ts",
   "scripts": {
+    "start": "ts-node dist/src/server.js",
     "test": "jest --config=tests/jest.config.ts --runInBand",
     "test:unit": "jest --config=tests/jest.config.ts --testPathPattern='tests/unit'",
     "test:integration": "jest --config=tests/jest.config.ts --testPathPattern='tests/integration'",

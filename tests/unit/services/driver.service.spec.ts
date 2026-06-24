@@ -1,5 +1,5 @@
-import { DriverService } from '../../../src/services/driver.service';
 import { NotFoundError } from '../../../src/errors/NotFoundError';
+import { DriverService } from '../../../src/services/driver.service';
 
 type MockDriverRepository = {
   create: jest.Mock;
@@ -95,7 +95,7 @@ describe('DriverService', () => {
     it('deletes a driver', async () => {
       const driver = { id: '1' };
       mockRepo.findById.mockResolvedValue(driver);
-      mockRepo.delete.mockResolvedValue();
+      mockRepo.delete.mockResolvedValue(undefined);
 
       await service.delete('1');
 

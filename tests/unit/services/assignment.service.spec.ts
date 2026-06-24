@@ -241,7 +241,7 @@ describe('AssignmentService', () => {
   describe('delete', () => {
     it('deletes a completed assignment', async () => {
       assignmentRepo.findById.mockResolvedValue({ id: 'a1', status: AssignmentStatus.COMPLETED });
-      assignmentRepo.delete.mockResolvedValue();
+      assignmentRepo.delete.mockResolvedValue(undefined);
 
       await service.delete('a1');
 
