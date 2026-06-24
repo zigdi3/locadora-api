@@ -1,12 +1,19 @@
-import { Request, Response, NextFunction } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import { VehicleService } from '../services/vehicle.service';
 
-const vehicleService = new VehicleService();
 
 export class VehiclesController {
+
+
+    constructor(
+      private readonly vehicleService:VehicleService,
+    )
+    { }
+
+
   async create(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const vehicle = await vehicleService.create(req.body);
+      const vehicle = await this.vehicleService.create(req.body);
       res.status(201).json(vehicle);
     } catch (err) {
       next(err);
@@ -16,7 +23,7 @@ export class VehiclesController {
   async getById(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
-      const vehicle = await vehicleService.findById(id);
+      const vehicle = await this.vehicleService.findById(id);
       res.status(200).json(vehicle);
     } catch (err) {
       next(err);
@@ -25,7 +32,7 @@ export class VehiclesController {
 
   async list(_req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const vehicles = await vehicleService.findAll();
+      const vehicles = await this.vehicleService.findAll();
       res.status(200).json(vehicles);
     } catch (err) {
       next(err);
@@ -35,7 +42,7 @@ export class VehiclesController {
   async update(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
-      const vehicle = await vehicleService.update(id, req.body);
+      const vehicle = await this.vehicleService.update(id, req.body);
       res.status(200).json(vehicle);
     } catch (err) {
       next(err);
@@ -45,7 +52,7 @@ export class VehiclesController {
   async delete(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
-      await vehicleService.delete(id);
+      await this.vehicleService.delete(id);
       res.status(204).send();
     } catch (err) {
       next(err);

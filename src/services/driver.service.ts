@@ -1,40 +1,40 @@
-import { DriverRepository } from '../repositories/driver.repository';
-import { Driver } from '../models/driver.entity';
-import { NotFoundError } from '../errors/NotFoundError';
-import { BusinessRuleError } from '../errors/BusinessRuleError';
-import { Assignment } from '../models/assignment.entity';
-import { AssignmentStatus } from '../types/assignment-status';
 import { AppDataSource } from '../db/database';
+import { BusinessRuleError } from '../errors/BusinessRuleError';
+import { NotFoundError } from '../errors/NotFoundError';
+import { Assignment } from '../models/assignment.entity';
+import { Driver } from '../models/driver.entity';
+import { DriverRepository } from '../repositories/driver.repository';
+import { AssignmentStatus } from '../types/assignment-status';
 
 export class DriverService {
-  private repo: DriverRepository;
 
-  constructor() {
-    this.repo = new DriverRepository();
-  }
+  constructor(
+    private readonly driverRepository: DriverRepository
+  )
+  { }
 
   async create(data: Partial<Driver>): Promise<Driver> {
-    return this.repo.create(data);
+    return this.driverRepository.create(data);
   }
 
   async findById(id: string): Promise<Driver> {
-    const driver = await this.repo.findById(id);
+    const driver = await this.driverRepository.findById(id);
     if (!driver) throw new NotFoundError('Driver');
     return driver;
   }
 
   async findAll(): Promise<Driver[]> {
-    return this.repo.findAll();
+    return this.driverRepository.findAll();
   }
 
   async update(id: string, data: Partial<Driver>): Promise<Driver> {
-    const driver = await this.repo.update(id, data);
+    const driver = await this.driverRepository.update(id, data);
     if (!driver) throw new NotFoundError('Driver');
     return driver;
   }
 
   async delete(id: string): Promise<void> {
-    const driver = await this.repo.findById(id);
+    const driver = await this.driverRepository.findById(id);
     if (!driver) throw new NotFoundError('Driver');
 
     const activeAssignments = await AppDataSource.getRepository(Assignment).find({
@@ -44,6 +44,6 @@ export class DriverService {
       throw new BusinessRuleError(409, 'HAS_ACTIVE_ASSIGNMENTS', 'Driver has active assignments');
     }
 
-    await this.repo.delete(id);
+    await this.driverRepository.delete(id);
   }
 }
