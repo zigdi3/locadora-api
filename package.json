@@ -5,7 +5,7 @@
   "description": "Vehicle rental API with TypeScript and TypeORM",
   "main": "src/index.ts",
   "scripts": {
-    "test": "jest --config=tests/jest.config.ts",
+    "test": "jest --config=tests/jest.config.ts --runInBand",
     "test:unit": "jest --config=tests/jest.config.ts --testPathPattern='tests/unit'",
     "test:integration": "jest --config=tests/jest.config.ts --testPathPattern='tests/integration'",
     "build": "tsc",
