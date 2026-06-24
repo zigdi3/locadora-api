@@ -5,7 +5,7 @@
   "description": "Vehicle rental API with TypeScript and TypeORM",
   "main": "src/server.ts",
   "scripts": {
-    "start": "ts-node dist/src/server.js",
+    "start": "npm run build && ts-node dist/src/server.js",
     "test": "jest --config=tests/jest.config.ts --runInBand",
     "test:unit": "jest --config=tests/jest.config.ts --testPathPattern='tests/unit'",
     "test:integration": "jest --config=tests/jest.config.ts --testPathPattern='tests/integration'",
@@ -21,6 +21,8 @@
     "class-validator": "^0.15.1",
     "express": "^5.2.1",
     "reflect-metadata": "^0.2.2",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1",
     "typeorm": "^0.3.20"
   },
   "devDependencies": {
@@ -29,6 +31,8 @@
     "@types/jest": "^29.5.14",
     "@types/node": "^22.10.5",
     "@types/supertest": "^7.2.0",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
     "@typescript-eslint/eslint-plugin": "^8.62.0",
     "@typescript-eslint/parser": "^8.62.0",
     "eslint": "^10.5.0",

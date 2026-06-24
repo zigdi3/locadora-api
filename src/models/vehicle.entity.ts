@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { Assignment } from './assignment.entity';
 
 @Entity('vehicles')
@@ -13,7 +13,7 @@ export class Vehicle {
   color!: string;
 
   @Column()
-  make!: string;
+  trademark!: string;
 
   @OneToMany(() => Assignment, (assignment) => assignment.vehicle)
   assignments!: Assignment[];
